@@ -7,6 +7,7 @@
  *  מצבים: (ברירת-מחדל) סינתזה לכל ההזמנות · --dream הזמנה-עצמית יומית לפני הסינתזה ·
  *  --gate שער-שימור: כל יכולת שהוכחה חייבת להישאר מוכחת על התאומים החיים (JS תמיד;
  *  ‏Dart כשיש dart ב-PATH/DART_BIN — משחזר את השחלת-המחרוזות של המסך המחולל). */
+import { dartStr } from './dart-str.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, execSync } from 'node:child_process';
@@ -59,7 +60,7 @@ const feed1 = (f, s) => {
 };
 const stepFn = (f, s) => {
   const out = twins.get(f.name)(feed1(f, s));
-  return (out === undefined || out === null) ? null : String(out);
+  return (out === undefined || out === null) ? null : dartStr(out);
 };
 const runChain = (chain, input) => {
   let v = String(input);
