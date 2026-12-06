@@ -57,9 +57,16 @@ const feed1 = (f, s) => {
   if (t === 'int') return /^[+-]?\d+$/.test(s.trim()) ? parseInt(s, 10) : 0;                                            // int.tryParse ?? 0
   return s;
 };
+// ‏‎.toString()‎ בסמנטיקת-Dart: רשימה ⇒ "[a, b]" (לא "a,b" של JS). מכולה שאינה רשימת-פרימיטיבים
+// (Map/אובייקט/רשימה-מקוננת) — אין ייצוג זהה-ביט ⇒ החוליה נפסלת (null), לא מנחשים.
+const dartStr = (v) => {
+  if (Array.isArray(v)) return v.every(x => ['string', 'boolean'].includes(typeof x) || Number.isInteger(x)) ? `[${v.join(', ')}]` : null;
+  if (v !== null && typeof v === 'object') return null;
+  return String(v);
+};
 const stepFn = (f, s) => {
   const out = twins.get(f.name)(feed1(f, s));
-  return (out === undefined || out === null) ? null : String(out);
+  return (out === undefined || out === null) ? null : dartStr(out);
 };
 const runChain = (chain, input) => {
   let v = String(input);
