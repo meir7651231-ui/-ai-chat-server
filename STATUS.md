@@ -34,8 +34,10 @@ _עודכן: 15.12.2026 · ענף `claude/claude-md` (בסיס `claude/mah-kora-
    הערה: `genesis-gen.mjs` מלא משנה ~100 קבצים מחוללים — העץ השמור לא מסונכרן עם המחולל (לא נכלל; ראו Next 2).
 2. ~~`box-coverage.mjs` קורס~~ — **תוקן 15.12:** אין `quarry/` = אפס-טיוטות. READINESS.md ביט-זהה (46/60 מוכנות, 0 חורים).
 3. **`machtzev/ONE-STATUS.md` מיושן** — מ-30.8.2026; לא רץ מאז `one.mjs` מלא.
-4. **חוב-המרה ב-QUARANTINE** — 6 קבצי-Dart ב-`new/*/QUARANTINE` (שרידי-JS) ממתינים לתיקון מנוע-ההמרה.
-   (חוב טוהר-דאטה וטוהר-עומק כבר 0/0.)
+4. ~~חוב-המרה ב-QUARANTINE~~ — **נסגר 15.12:** היו 2 אטומים (לא 6 כפי שנכתב): `groupOf` · `screenLabelHe`.
+   שניהם עוברים בדיקה + `dart analyze` במדף ⇒ הוחזרו ל-`new/dart/`. כיסוי-מנועים 749/749.
+   **חדש:** 4 בדיקות-Dart חלולות ב-`new/dart-maor/` (format-israeli-phone · name-sort-key · norm-name ·
+   valid-israeli-id) — שורת-הערה בלבד, בלי `main` ⇒ נכשלות ב-`verify-dart-tests.mjs` (737/741).
 5. **שם-הריפו מטעה** — `-ai-chat-server` מכיל Genesis + מירון, לא שרת-צ'אט. אין `main` —
    ענף-הבסיס הוא `claude/mah-kora-0by8kw`. CI נוסף 15.12 (`.github/workflows/police.yml`).
 
@@ -46,5 +48,6 @@ _עודכן: 15.12.2026 · ענף `claude/claude-md` (בסיס `claude/mah-kora-
    אבל עושה commit+push לשני ריפו אחרים (buildsmart, maor-system) שאינם בסשן הזה.
 3. ✅ ~~להוסיף CI~~ — בוצע 15.12: משטרה מלאה עם Dart 3.13.2 על כל PR — **ירוק ב-GitHub, 13/13**.
    ה-CI חשף תלות נסתרת: `typescript` 6.0.2 (סורקי freeref/deeppurity) — מותקן ב-workflow ומתועד ב-CLAUDE.md.
-4. **לנקות את ה-QUARANTINE** — תיקון מנוע-ההמרה ל-truthiness/for-in ⇒ 6 האטומים חוזרים למדף.
+4. ✅ ~~לנקות את ה-QUARANTINE~~ — בוצע 15.12.
+   **הבא:** לכתוב בדיקות-זהב אמיתיות ל-4 הבדיקות החלולות (מדוגמאות-החוזה) ⇒ 741/741.
 5. **מירון — רק לפי בקשת מאיר:** למלא מתשובות-השטח (רשימה `132`) או להתחיל לבנות מהאפיון (`72`).
