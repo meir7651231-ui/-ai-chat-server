@@ -1,0 +1,29 @@
+# 🚨 המשטרה ב-CI — אותם 13 שערים כמו מקומית (CLAUDE.md §3), עם Dart מקובע 3.13.2,
+# כדי ששער-הסינתזה ושער-הוכחות-הקופסאות לא יעברו "ירוק" רק כי אין Dart (L38).
+name: police
+on:
+  pull_request:
+  push:
+    branches: ['claude/**']
+permissions:
+  contents: read
+jobs:
+  police:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dart 3.13.2 (אותו מתקין כמו ה-session-start hook)
+        run: |
+          DART_HOME_OVERRIDE="$HOME/dart-sdk" bash .claude/hooks/session-start.sh
+          echo "DART_BIN=$HOME/dart-sdk/bin/dart" >> "$GITHUB_ENV"
+          echo "$HOME/dart-sdk/bin" >> "$GITHUB_PATH"
+      - name: 'typescript 6.0.2 — סורקי-AST freeref + deeppurity טוענים דרך NODE_PATH'
+        run: |
+          npm install -g typescript@6.0.2
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: משטרה מלאה (13 שערים)
+        run: node machtzev/police.mjs
