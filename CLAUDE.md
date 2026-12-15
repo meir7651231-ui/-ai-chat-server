@@ -17,7 +17,7 @@
 - **Dart SDK 3.13.2** (מקובע) — אטומי-Dart, הוכחות-קופסאות, שקילות-Dart בשער-הסינתזה.
   מותקן אוטומטית ע"י `.claude/hooks/session-start.sh` ל-`~/dart-sdk`.
 - Flutter — **לא כאן**; ההידור המלא רץ ב-buildsmart (workflow ‏`genesis-compile`).
-- אין CI בריפו הזה (אין `.github/`) — המשטרה המקומית היא השער.
+- CI: `.github/workflows/police.yml` — משטרה מלאה עם Dart 3.13.2 על כל PR ו-push לענפי `claude/**`.
 
 ## 3. פקודות (הורצו ואומתו 3.11.2026)
 ```bash

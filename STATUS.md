@@ -1,5 +1,5 @@
 # STATUS — Genesis (Orbit) + תיק-מירון
-_עודכן: 20.11.2026 · ענף `claude/claude-md` (בסיס `claude/mah-kora-0by8kw`) · Node 22.23.4 · Dart 3.13.2_
+_עודכן: 15.12.2026 · ענף `claude/claude-md` (בסיס `claude/mah-kora-0by8kw`) · Node 22.23.4 · Dart 3.13.2_
 
 ## מצב נוכחי
 
@@ -32,18 +32,18 @@ _עודכן: 20.11.2026 · ענף `claude/claude-md` (בסיס `claude/mah-kora-
    החלום חולל-מחדש (`callStats ∘ normPhone`). נתפס עכשיו גם בלי Dart.
    ⚠️ שקילות-הקוד נבדקה ב-Dart; המסך `gen_capautodream.dart` עצמו (Flutter) טרם עבר `flutter analyze` ב-buildsmart.
    הערה: `genesis-gen.mjs` מלא משנה ~100 קבצים מחוללים — העץ השמור לא מסונכרן עם המחולל (לא נכלל; ראו Next 2).
-2. **`box-coverage.mjs` קורס** — `ENOENT: quarry/` (תיקייה ריקה לא נשמרת ב-git). גם `one.mjs` מסמן את השלב ⏭️.
+2. ~~`box-coverage.mjs` קורס~~ — **תוקן 15.12:** אין `quarry/` = אפס-טיוטות. READINESS.md ביט-זהה (46/60 מוכנות, 0 חורים).
 3. **`machtzev/ONE-STATUS.md` מיושן** — מ-30.8.2026; לא רץ מאז `one.mjs` מלא.
 4. **חוב-המרה ב-QUARANTINE** — 6 קבצי-Dart ב-`new/*/QUARANTINE` (שרידי-JS) ממתינים לתיקון מנוע-ההמרה.
    (חוב טוהר-דאטה וטוהר-עומק כבר 0/0.)
 5. **שם-הריפו מטעה** — `-ai-chat-server` מכיל Genesis + מירון, לא שרת-צ'אט. אין `main` —
-   ענף-הבסיס הוא `claude/mah-kora-0by8kw`. אין CI בריפו (המשטרה רק מקומית).
+   ענף-הבסיס הוא `claude/mah-kora-0by8kw`. CI נוסף 15.12 (`.github/workflows/police.yml`).
 
 ## Next — המשימות הבאות
 1. ✅ ~~להחזיר את המשטרה לירוק~~ — בוצע 20.11 (משטרה-מלאה 13/13).
-2. **לתקן את `box-coverage.mjs`** — לדלג כשאין `quarry/` (או `quarry/.gitkeep`), ואז להריץ `one.mjs` מלא
-   (מסנכרן גם את ~100 הקבצים המחוללים) ולרענן את `ONE-STATUS.md` ו-`READINESS.md`.
-   ⚠️ `one.mjs` דוחף ל-buildsmart — רק לענף-עבודה שם.
-3. **להוסיף CI** — workflow שמריץ `police.mjs --fast` עם Dart 3.13.2 על כל PR (כדי שבעיה 1 לא תחזור בשקט).
+2. ✅ ~~לתקן את `box-coverage.mjs`~~ — בוצע 15.12.
+   **נשאר (דורש אישור מאיר):** להריץ `one.mjs` מלא — מסנכרן ~100 קבצים מחוללים ומרענן `ONE-STATUS.md`,
+   אבל עושה commit+push לשני ריפו אחרים (buildsmart, maor-system) שאינם בסשן הזה.
+3. ✅ ~~להוסיף CI~~ — בוצע 15.12: משטרה מלאה עם Dart 3.13.2 על כל PR.
 4. **לנקות את ה-QUARANTINE** — תיקון מנוע-ההמרה ל-truthiness/for-in ⇒ 6 האטומים חוזרים למדף.
 5. **מירון — רק לפי בקשת מאיר:** למלא מתשובות-השטח (רשימה `132`) או להתחיל לבנות מהאפיון (`72`).
