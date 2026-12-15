@@ -21,7 +21,7 @@ jobs:
           DART_HOME_OVERRIDE="$HOME/dart-sdk" bash .claude/hooks/session-start.sh
           echo "DART_BIN=$HOME/dart-sdk/bin/dart" >> "$GITHUB_ENV"
           echo "$HOME/dart-sdk/bin" >> "$GITHUB_PATH"
-      - name: typescript 6.0.2 (סורקי-AST: freeref + deeppurity טוענים דרך NODE_PATH)
+      - name: 'typescript 6.0.2 — סורקי-AST freeref + deeppurity טוענים דרך NODE_PATH'
         run: |
           npm install -g typescript@6.0.2
           echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
