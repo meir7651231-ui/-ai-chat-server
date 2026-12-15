@@ -13,7 +13,9 @@
   **מחקר ואפיון בלבד, לא קוד** (136 דפי HTML). לפני עבודה שם: `meron/HANDOFF.md`.
 
 ## 2. Stack
-- **Node.js 22** (נבדק v22.23.4) — כל הכלים `.mjs` · **אפס תלויות npm** (אין `package.json`, אין install).
+- **Node.js 22** (נבדק v22.23.4) — כל הכלים `.mjs` · אין `package.json`.
+  ⚠️ תלות נסתרת אחת: **`typescript` 6.0.2** — סורקי freeref + deeppurity טוענים אותו מ-`/home/user/maor-system/`
+  או מ-NODE_PATH. בלעדיו המשטרה אדומה. בלי סביבת-הענן: `npm i -g typescript@6.0.2 && export NODE_PATH=$(npm root -g)`.
 - **Dart SDK 3.13.2** (מקובע) — אטומי-Dart, הוכחות-קופסאות, שקילות-Dart בשער-הסינתזה.
   מותקן אוטומטית ע"י `.claude/hooks/session-start.sh` ל-`~/dart-sdk`.
 - Flutter — **לא כאן**; ההידור המלא רץ ב-buildsmart (workflow ‏`genesis-compile`).
