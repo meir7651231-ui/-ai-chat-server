@@ -285,3 +285,10 @@ twins ∪ dartReg ∪ testProven. 3 בדיקות-דארט חסרות-main נספ
 **החוק:** כל הדמיה-ב-JS של ריצת-Dart מחקה את סמנטיקת-Dart במלואה (`dartStr`: רשימה `[a, b]`,
 מפה `{k: v}`, ‏double שלם `3.0`) — כך שהשער האדום נתפס גם בלי Dart. דוגמאות-יכולת שחושבו
 בסמנטיקה שגויה לא "מתוקנות" ביד: מחוללים-מחדש בצינור (`synth.mjs --dream`).
+
+## L39 · נתיב-סקרצ'פד קשיח = כלי מת בסשן הבא (22.12)
+‏20 כלים ב-machtzev/ החזיקו `/tmp/claude-0/-home-user/2d086046…/scratchpad` (Dart, all-screens, asttest, pdebug).
+התיקייה מתה עם הסשן ⇒ `dart-test.mjs` דיווח 0/339 בלי שאף בדיקה נכשלה באמת, ושאר הכלים לא רצו בכלל.
+**החוק:** נתיב-סביבה עובר רק דרך `machtzev/env-paths.mjs` (`DART` · `resolveDart()` · `scratch(name)` ·
+`astHarness()`), עם עקיפה ב-env (`DART_BIN`, `GENESIS_SCRATCH`, `GENESIS_AST_DIR`). כל מה שחי בסקרצ'פד
+(כמו רתמת-ה-analyzer) חייב להיבנות מחדש מהריפו לפי דרישה — לא להניח שהוא שם.

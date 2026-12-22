@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const ROOT = new URL('../', import.meta.url).pathname;
 const FULL = process.argv.includes('--full');
-const SCRATCH = '/tmp/claude-0/-home-user/2d086046-4b60-52a1-9aee-58e2962b1958/scratchpad/all-screens';
+const SCRATCH = scratch('all-screens');
 const BS = '/home/user/buildsmart';
 const t0 = Date.now();
 const rows = [];
@@ -101,6 +101,7 @@ stage('קטלוג-מונחים מאוחד', () => {
   return terms.length + ' ייחודיים';
 });
 import crypto from 'node:crypto';
+import { scratch } from './env-paths.mjs';
 
 // ── 4א · מנוע-המדף: הרמת widgets נקיים-מלידה, בלי-סוכן (הכרעה-11) ──
 stage('מנוע-המדף (shelf-lift)', () => run('machtzev/assemble/shelf-lift.mjs', [SCRATCH]).split('\n').find(l => l.includes('הורמו'))?.trim());

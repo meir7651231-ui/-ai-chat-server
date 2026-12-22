@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { classBody, stripComments, maskComments, snake, loopContext, parseCallArgs, maskLitsKeepInterp } from './lift-lib.mjs';
 const ROOT = new URL('../../', import.meta.url).pathname;
-const SCRATCH = process.argv[2] || '/tmp/claude-0/-home-user/2d086046-4b60-52a1-9aee-58e2962b1958/scratchpad/all-screens';
+const SCRATCH = process.argv[2] || scratch('all-screens');
 const SHELF = path.join(ROOT, 'new/dart-ui-bs');
 const MANIFESTS = path.join(ROOT, 'screens-seed/manifests');
 const OUT = path.join(ROOT, 'new/dart-boards-bs');
@@ -520,6 +520,7 @@ const gallery = `// 🧪 חולל ע"י מחולל-הלוחות (board-gen) — 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:buildsmart/widgets/toast.dart' show bsNavigatorKey;
+import { scratch } from '../env-paths.mjs';
 ${genEntries.map(e => `import '../dart-gen-bs/${e.file}';`).join('\n')}
 ${entries.map(e => `import '${e.file}';`).join('\n')}
 

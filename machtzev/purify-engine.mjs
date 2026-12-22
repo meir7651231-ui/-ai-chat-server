@@ -275,7 +275,7 @@ function purifyOne(cand, log) {
     log(`✅ ${base}: ${names.join('+')} ⇒ ${dataBase} · ${cand.fns.length} פונקציות · ${edits.size} קוראים`);
     return true;
   } catch (e) {
-    if (process.env.PDEBUG) { const dd = '/tmp/claude-0/-home-user/2d086046-4b60-52a1-9aee-58e2962b1958/scratchpad/pdebug'; fs.mkdirSync(dd, { recursive: true }); for (const [pp] of backup) { try { fs.copyFileSync(pp, path.join(dd, base + '__' + path.basename(pp))); } catch { } } }
+    if (process.env.PDEBUG) { const dd = scratch('pdebug'); fs.mkdirSync(dd, { recursive: true }); for (const [pp] of backup) { try { fs.copyFileSync(pp, path.join(dd, base + '__' + path.basename(pp))); } catch { } } }
     for (const [pp, tt] of backup) fs.writeFileSync(pp, tt);
     if (mkData && !priorKeys.size) for (const ext of ['.mjs', '.contract.md', '.test.mjs']) fs.rmSync(path.join(ATOMS, dataBase + ext), { force: true });
     return log(`✗ ${base}: אימות אדום — הוחזר (${String(e.message).slice(0, 60)} · ${String(e.stderr || '').slice(0, 200).replace(/\n/g, ' ⏎ ')})`);
@@ -286,6 +286,7 @@ function purifyOne(cand, log) {
 // 🎓 לקסר-אמת (typescript, כמו free-ref-scan): מחרוזות עם מיקום מדויק והקשר-הורה —
 // אפס-ניחושי-רגקס (הלקח מקריסת wa: parity-של-backticks איננו לקסר).
 import { createRequire } from 'node:module';
+import { scratch } from './env-paths.mjs';
 const _req = createRequire('/home/user/maor-system/');
 const _ts = _req('typescript');
 function collectStringSites(src) {
@@ -504,7 +505,7 @@ function purifyStrings(cand, log) {
     log(`✅ ${base}: ${keys.size} מחרוזות ⇒ ${existing ? existing.file : dataBase} · ${edits.size} קוראים נכרכו`);
     return true;
   } catch (e) {
-    if (process.env.PDEBUG) { const dd = '/tmp/claude-0/-home-user/2d086046-4b60-52a1-9aee-58e2962b1958/scratchpad/pdebug'; fs.mkdirSync(dd, { recursive: true }); for (const [pp] of backup) { try { fs.copyFileSync(pp, path.join(dd, base + '__' + path.basename(pp))); } catch { } } }
+    if (process.env.PDEBUG) { const dd = scratch('pdebug'); fs.mkdirSync(dd, { recursive: true }); for (const [pp] of backup) { try { fs.copyFileSync(pp, path.join(dd, base + '__' + path.basename(pp))); } catch { } } }
     for (const [pp, tt] of backup) fs.writeFileSync(pp, tt);
     if (mkData && !priorKeys.size) for (const ext of ['.mjs', '.contract.md', '.test.mjs']) fs.rmSync(path.join(ATOMS, dataBase + ext), { force: true });
     return log(`✗ ${base}: אימות אדום — הוחזר (${String(e.message).slice(0, 60)} · ${String(e.stderr || '').slice(0, 200).replace(/\n/g, ' ⏎ ')})`);
@@ -660,7 +661,7 @@ function purifyBox(file, log) {
     log(`✅ ${base}: ${keys.size} מונחים ⇒ ${dataBase}`);
     return true;
   } catch (e) {
-    if (process.env.PDEBUG) { const dd = '/tmp/claude-0/-home-user/2d086046-4b60-52a1-9aee-58e2962b1958/scratchpad/pdebug'; fs.mkdirSync(dd, { recursive: true }); try { fs.copyFileSync(path.join(BOXES, file), path.join(dd, 'box__' + file)); } catch { } }
+    if (process.env.PDEBUG) { const dd = scratch('pdebug'); fs.mkdirSync(dd, { recursive: true }); try { fs.copyFileSync(path.join(BOXES, file), path.join(dd, 'box__' + file)); } catch { } }
     for (const [pp, tt] of backup) fs.writeFileSync(pp, tt);
     if (!priorKeys.size) for (const ext of ['.mjs', '.contract.md', '.test.mjs']) fs.rmSync(path.join(ATOMS, dataBase + ext), { force: true });
     return log(`✗ ${base}: אימות אדום — הוחזר (${String(e.stderr || e.message).slice(0, 500).replace(/\n/g, ' ⏎ ')})`);

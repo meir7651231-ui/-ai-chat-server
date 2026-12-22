@@ -6,10 +6,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync, execFileSync } from 'node:child_process';
+import { DART_DIR, astHarness } from './env-paths.mjs';
 
 const ROOT = new URL('../new/', import.meta.url).pathname;
-const AST = '/tmp/claude-0/-home-user/2d086046-4b60-52a1-9aee-58e2962b1958/scratchpad/asttest';
-const DART = '/tmp/claude-0/-home-user/2d086046-4b60-52a1-9aee-58e2962b1958/scratchpad/dart-sdk/bin';
+const AST = astHarness();   // רתמת-analyzer — נבנית מ-machtzev/carve לפי דרישה
+const DART = DART_DIR;
 const env = { ...process.env, PATH: `${DART}:${process.env.PATH}` };
 const DATADIR = { 'dart': 'dart-data', 'dart-maor': 'dart-data-maor', 'atoms': 'atoms-data' };
 

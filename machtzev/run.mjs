@@ -2,9 +2,10 @@
 /** מחצב · המפעיל — פקודה אחת: מפקד ← מחלצים ← משטרה ← לוח-מצב. */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import { scratch } from './env-paths.mjs';
 const REPOS = [
   ['/home/user/maor-system', 'maor'],
-  [process.env.BS_TIP || '/tmp/claude-0/-home-user/2d086046-4b60-52a1-9aee-58e2962b1958/scratchpad/bs-tip', 'buildsmart'],
+  [process.env.BS_TIP || scratch('bs-tip'), 'buildsmart'],
   ['/home/user/yoman-habina', 'yoman'],
 ];
 const run = (script, args) => execFileSync('node', [new URL(script, import.meta.url).pathname, ...args], { stdio: 'inherit' });

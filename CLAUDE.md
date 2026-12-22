@@ -109,6 +109,7 @@ node machtzev/dedup-cross.mjs       # כפליות חוצות-מערכות לפ�
 node machtzev/dedup-cross-dart.mjs  # כפליות Dart↔Dart לפי גוף
 node machtzev/promote-auto.mjs      # קידום-חינם: צילום/Golden
 ```
+נתיבי-סביבה (Dart · תיקיות-עבודה · רתמת-AST): **רק** דרך `machtzev/env-paths.mjs` — לעולם לא נתיב-סקרצ'פד קשיח (L39).
 מרשם-האטומים המלא חי בריפו maor-system (`machtzev/registry/`, לא כאן — ב-.gitignore).
 
 ## 10. ⚠️ אזהרות שנקנו ביוקר

@@ -40,10 +40,10 @@ _עודכן: 22.12.2026 · ענף `claude/claude-md` (בסיס `claude/mah-kora-
    כל אחת נתפסת במוטציה. `verify-dart-tests.mjs` ⇒ **741/741**.
 5. **שם-הריפו מטעה** — `-ai-chat-server` מכיל Genesis + מירון, לא שרת-צ'אט. אין `main` —
    ענף-הבסיס הוא `claude/mah-kora-0by8kw`. CI נוסף 15.12 (`.github/workflows/police.yml`).
-6. **נתיב-סקרצ'פד קשיח מסשן ישן** (`/tmp/claude-0/-home-user/2d086046…/scratchpad`) — `dart-test.mjs` **תוקן 22.12**
-   (339/339; היה 0/339). עוד ~20 כלים ב-`machtzev/` עם אותו נתיב (ל-Dart או לתיקיות-עבודה), למשל
-   `emit/parity-*.mjs`, `emit/fuzz-parity.mjs`, `ast-purify*.mjs`, `assemble/*-lift.mjs`, `one.mjs`, `run.mjs`.
-   שערי-המשטרה לא תלויים בהם (המשטרה ירוקה), אבל הכלים עצמם לא ירוצו בסשן חדש בלי DART_BIN/ארגומנט.
+6. ~~נתיב-סקרצ'פד קשיח מסשן ישן~~ — **תוקן 22.12** בכל 20 הכלים: מקור-אמת אחד `machtzev/env-paths.mjs`
+   (Dart: `DART_BIN`→`~/dart-sdk`→`/root/dart-sdk`→flutter→PATH · תיקיות-עבודה: `GENESIS_SCRATCH` או `<tmp>/genesis-scratch`
+   · רתמת-ה-AST נבנית מ-`machtzev/carve` עם analyzer 14.8.0). נותר: `emit/fuzz-parity.mjs` קורא לאטומי-JS מטוהרים
+   בלי שקע-`T` ⇒ ה-JS זורק ומדווח אי-התאמה מדומה (מגבלה ישנה של הכלי, לא של התיקון).
 
 ## Next — המשימות הבאות
 1. ✅ ~~להחזיר את המשטרה לירוק~~ — בוצע 20.11 (משטרה-מלאה 13/13).
