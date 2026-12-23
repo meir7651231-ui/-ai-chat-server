@@ -35,9 +35,9 @@ const runOne = (base) => new Promise((res) => {
   catch { res({ base, ok: false }); }
 });
 
-const proven = new Set(); let done = 0, passed = 0;
+const proven = new Set(); const failed = []; let done = 0, passed = 0;
 const queue = [...bases];
-async function worker() { while (queue.length) { const b = queue.shift(); const r = await runOne(b); done++; if (r.ok) { passed++; for (const n of byBase.get(b).names) proven.add(n); } if (done % 40 === 0) console.log(`  … ${done}/${bases.length} (${passed} עברו)`); } }
+async function worker() { while (queue.length) { const b = queue.shift(); const r = await runOne(b); done++; if (r.ok) { passed++; for (const n of byBase.get(b).names) proven.add(n); } else failed.push(`${byBase.get(b).shelf}/${b}_test.dart`); if (done % 40 === 0) console.log(`  … ${done}/${bases.length} (${passed} עברו)`); } }
 await Promise.all(Array.from({ length: JOBS }, worker));
 
 const list = [...proven].sort();
@@ -47,4 +47,5 @@ if (!list.length) {
   process.exit(1);
 }
 fs.writeFileSync(OUT, JSON.stringify(list, null, 0) + '\n');
+if (failed.length) console.log(`✗ נכשלו (${failed.length}): ` + failed.sort().join(' · '));
 console.log(`✅ בדיקות-עברו: ${passed}/${bases.length} · פונקציות-מוכחות: ${list.length} ⇒ ${path.relative(ROOT, OUT)}`);

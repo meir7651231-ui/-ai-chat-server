@@ -67,8 +67,9 @@ Map<String, Object?> applyMetaPartial(
   // דין (ב): מונים — לעולם לא מקטינים (מונע התנגשות מזהים/מספרי-קבלה בין מכשירים).
   void bumpCounter(String k) {
     final v = meta[k];
-    final dbv = db[k];
-    if (v is num && v.isFinite && dbv is num && v > dbv) {
+    // JS: `v > db[k]` — db[k] חסר (undefined) ⇒ NaN ⇒ false; null ⇒ 0; מחרוזת ⇒ Number(s)
+    final num dbv = !db.containsKey(k) ? double.nan : _jsToNum(db[k]);
+    if (v is num && v.isFinite && v > dbv) {
       next[k] = v;
       changed = true;
     }
@@ -173,4 +174,12 @@ String _quote(String s) {
   }
   sb.write('"');
   return sb.toString();
+}
+
+num _jsToNum(Object? x) {
+  if (x == null) return 0;
+  if (x is num) return x;
+  if (x is bool) return x ? 1 : 0;
+  if (x is String) { final t = x.trim(); return t.isEmpty ? 0 : (num.tryParse(t) ?? double.nan); }
+  return double.nan;
 }

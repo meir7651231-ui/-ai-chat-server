@@ -42,7 +42,7 @@ dynamic supportDayLabel(dynamic at, dynamic todayIso, Map<String, dynamic> T) {
   if (day == todayIso) return (T['k1'] as String);
   // אתמול = יום-אחד לפני todayIso (חישוב על ה-ISO, צהריים מקומי).
   // המקור: new Date(todayIso + 'T12:00:00') — מפרסמים את המחרוזת המשורשרת בדיוק.
-  final t = _parseV8Local((todayIso as String) + 'T12:00:00', T);
+  final t = _parseV8Local('${todayIso}T12:00:00', T); // JS: todayIso + 'T…' — null ⇒ "nullT…" (לא זריקה)
   String y, m, dd;
   if (t == null) {
     // Invalid Date ב-JS: getFullYear/getMonth/getDate = NaN ⇒ String(NaN)='NaN'.

@@ -20,12 +20,12 @@ bool ayinActionVisible(Map<String, dynamic> a) {
   if (st == 'done') {
     return false;
   }
-  final names = a['names'] as List;
+  // JS ניגש ל-a.names רק בשלבים new/eyes — לא להמיר מראש (שלב אחר בלי names ⇒ true, לא קריסה)
   if (st == 'new') {
-    return names.length > 0;
+    return (a['names'] as List).length > 0;
   }
   if (st == 'eyes') {
-    return names.any((n) {
+    return (a['names'] as List).any((n) {
       final eyes = (n as Map)['eyes'];
       return eyes != '' && eyes != null;
     });

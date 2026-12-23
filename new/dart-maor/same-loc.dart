@@ -20,7 +20,12 @@
 /// view, selFamilyId, selCourseId (extra fields ignored). Verbatim port of
 /// new/atoms/same-loc.mjs (pure, zero sockets).
 bool sameLoc(dynamic a, dynamic b) {
-  return a['view'] == b['view'] &&
-      a['selFamilyId'] == b['selFamilyId'] &&
-      a['selCourseId'] == b['selCourseId'];
+  return _jsSame(a, b, 'view') && _jsSame(a, b, 'selFamilyId') && _jsSame(a, b, 'selCourseId');
+}
+
+// JS `a.k === b.k`: מפתח חסר (undefined) ≠ מפתח עם null
+bool _jsSame(dynamic a, dynamic b, String k) {
+  final ah = (a as Map).containsKey(k), bh = (b as Map).containsKey(k);
+  if (ah != bh) return false;
+  return a[k] == b[k];
 }

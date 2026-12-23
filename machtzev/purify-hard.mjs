@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { scratch } from './env-paths.mjs';
 const _req = createRequire('/home/user/maor-system/');
 const ts = _req('typescript');
 const ROOT = new URL('../', import.meta.url).pathname;
@@ -526,7 +527,7 @@ function purifyHard(file, log) {
     log(`✅ ${base}: ${keys.size - priorKeys.size} מחרוזות (מפתחות/ברירות-מחדל/עוזרים) ⇒ ${dataBase} · ${cEdits.size} קוראים`);
     return true;
   } catch (e) {
-    if (process.env.PDEBUG) { const dd = '/tmp/claude-0/-home-user/2d086046-4b60-52a1-9aee-58e2962b1958/scratchpad/pdebug'; fs.mkdirSync(dd, { recursive: true }); for (const [pp] of backup) { try { fs.copyFileSync(pp, path.join(dd, base + '__' + path.basename(pp))); } catch { } } }
+    if (process.env.PDEBUG) { const dd = scratch('pdebug'); fs.mkdirSync(dd, { recursive: true }); for (const [pp] of backup) { try { fs.copyFileSync(pp, path.join(dd, base + '__' + path.basename(pp))); } catch { } } }
     for (const [pp, tt] of backup) fs.writeFileSync(pp, tt);
     if (!priorKeys.size) for (const ext of ['.mjs', '.contract.md', '.test.mjs']) fs.rmSync(path.join(ATOMS, dataBase + ext), { force: true });
     return log(`✗ ${base}: אימות אדום — הוחזר (${String(e.stderr || e.message).slice(0, 200).replace(/\n/g, ' ⏎ ')})`);

@@ -24,7 +24,7 @@ import 'dart:math';
 /// (injected via [requeueOutcomes]) are counted once per unique id and all
 /// other outcomes are counted per log record.
 Map<String, dynamic> progress(Map c, List requeueOutcomes) {
-  final pending = <dynamic>{...(c['queue'] as List)};
+  final pending = <dynamic>{...((c['queue'] as List?) ?? const [])}; // JS: new Set(undefined|null) = ריק
   final int remaining = pending.length;
   final Map<String, int> counts = {
     'donated': 0,
@@ -45,11 +45,13 @@ Map<String, dynamic> progress(Map c, List requeueOutcomes) {
     }
     counts[((outcome) as String)] = (counts[outcome] ?? 0) + 1;
   }
-  final num total = c['total'] as num;
+  // JS: `c.total - remaining` — חסר ⇒ NaN, null ⇒ 0 (Math.max(0, NaN) = NaN)
+  final Object? total = c['total'];
+  final num totalN = !c.containsKey('total') ? double.nan : total == null ? 0 : total as num;
   return {
     'total': total,
     'remaining': remaining,
-    'finalized': max(0, total - remaining),
+    'finalized': totalN.isNaN ? double.nan : max(0, totalN - remaining),
     'counts': counts,
   };
 }

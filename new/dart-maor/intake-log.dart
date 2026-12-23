@@ -25,14 +25,14 @@
 /// behaviour of the JS source `intakeLog`.
 Map<String, Object?> intakeLog(Map<String, Object?> db) {
   final intakes = db['shopIntakes'] as List;
-  final items = db['shopItems'] as List;
+  final items = db['shopItems']; // JS ניגש ל-shopItems רק בתוך המיפוי — בלי intakes אין גישה
 
   // map: לכל קליטה — שם-הפריט התואם (first match), או "—".
   final rows = <Map<String, Object?>>[];
   for (final intake in intakes) {
     final itemId = (intake as Map)['itemId'];
     Object? name;
-    for (final it in items) {
+    for (final it in items as List) {
       if ((it as Map)['id'] == itemId) {
         name = it['name'];
         break;

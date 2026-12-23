@@ -23,9 +23,10 @@ String _p2(dynamic n) => n.toString().padLeft(2, '0');
 dynamic sup12m(dynamic supporters, dynamic todayIso, dynamic supLast) {
   // ‏new Date(todayIso+'T12:00:00') — צורת תאריך-שעה עם 'T' בלי אזור ⇒ זמן מקומי,
   // ואז ‏setDate(getDate()-365): נרמול-לוח גרגוריאני (זהה בבנאי-DateTime של Dart).
-  final d0 = DateTime.parse((todayIso as String) + 'T12:00:00');
-  final d = DateTime(d0.year, d0.month, d0.day - 365, 12);
-  final cut = '${d.year}-${_p2(d.month)}-${_p2(d.day)}';
+  // JS: new Date(todayIso + 'T12:00:00') — תאריך לא-תקין ⇒ Invalid Date ⇒ cut = 'NaN-NaN-NaN' (לא קריסה)
+  final d0 = DateTime.tryParse('${todayIso}T12:00:00');
+  final d = d0 == null ? null : DateTime(d0.year, d0.month, d0.day - 365, 12);
+  final cut = d == null ? 'NaN-NaN-NaN' : '${d.year}-${_p2(d.month)}-${_p2(d.day)}';
   var n = 0;
   for (final sp in (supporters as List)) {
     final last = supLast(sp);
