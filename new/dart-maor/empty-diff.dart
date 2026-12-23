@@ -19,8 +19,8 @@
 /// JS `meta === null` distinguishes null from undefined — modelled here as the
 /// 'meta' key being present with a null value (an absent key mirrors JS undefined).
 bool emptyDiff(Map d) {
-  final sets = d['sets'] as List;
-  final deletes = d['deletes'] as List;
-  final metaIsNull = d.containsKey('meta') && d['meta'] == null;
-  return sets.isEmpty && deletes.isEmpty && metaIsNull;
+  // קיצור-מעגל כמו ב-JS: deletes/meta נבדקים רק אם sets ריק
+  return (d['sets'] as List).isEmpty &&
+      (d['deletes'] as List).isEmpty &&
+      d.containsKey('meta') && d['meta'] == null;
 }

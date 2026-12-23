@@ -27,7 +27,7 @@ Map<String, String> contactToRow(Map<String, dynamic> c) {
     'phone': phones.isNotEmpty ? _orEmpty((phones[0] as Map)['value']) : '',
     'phone2': phones.length > 1 ? _orEmpty((phones[1] as Map)['value']) : '',
     'email': emails.isNotEmpty ? _orEmpty(emails[0]) : '',
-    'address': c['address'] as String,
+    'address': (c['address'] ?? '') as String, // JS: undefined כשאין כתובת — String לא-nullable ⇒ ''
     'notes': notes,
   };
 }

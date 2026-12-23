@@ -36,9 +36,9 @@ String thanksPrompt(dynamic inp, Map<String, String> T) {
         (_truthy(inp['orgName']) ? inp['orgName'].toString() : T['k2']!) +
         '"',
     T['k3']! +
-        inp['supporterName'].toString() +
+        _jsCat(inp, 'supporterName') +
         T['k4']! +
-        inp['lastAmount'].toString() +
+        _jsCat(inp, 'lastAmount') +
         '.',
     _truthy(inp['designation'])
         ? T['k5']! + inp['designation'].toString() + '.'
@@ -52,3 +52,6 @@ String thanksPrompt(dynamic inp, Map<String, String> T) {
     T['k9']!,
   ].where(_truthy).join('\n');
 }
+
+// JS: `'…' + inp.k` — מפתח חסר ⇒ 'undefined', null ⇒ 'null'
+String _jsCat(dynamic m, String k) => (m as Map).containsKey(k) ? '${m[k]}' : 'undefined';

@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { DART } from '../env-paths.mjs';
 import { buildTwinRegistry, twinMeta, twinWrap, dartLit, testArgDomain, testArgCalls } from '../generator/twins.mjs';
 import { parseDartType } from './obj-corpus.mjs';
-import { buildObjCorpus, paramType, conforms, dartTyped, isPlain, clone, DART_EQ } from './obj-corpus.mjs';
+import { buildObjCorpus, paramType, conforms, dartTyped, isPlain, clone, DART_EQ, projectToDart } from './obj-corpus.mjs';
 const A = new URL('../../new/atoms/', import.meta.url).pathname;
 const D = new URL('../../new/dart-maor/', import.meta.url).pathname;
 
@@ -69,7 +69,7 @@ async function fuzz(atom, kind) {
     ? (v) => mod[name](v, ...meta.tail.map((x, i) => i < meta.pad ? (i < dTailArr.length ? null : undefined) : x))
     : fn;
   // קורפוס: מחרוזות/מספרים קבועים, או (קלט-אובייקט) זרעים מבדיקת-האטום + מוטציות-קצה
-  let corpus, dropped = 0;
+  let corpus, dropped = 0, projected = 0;
   if (kind === 'obj') {
     // זרע = קריאת-בדיקה מלאה (כל הארגומנטים האמיתיים). עטיפת-שקעים: rest מקוריים + השקעים אחריהם;
     // בלי עטיפה: כל ארגומנטי-הקריאה. ל-Dart הולכים dParams-1 הראשונים (Dart לא-מטוהר = בלי השקעים בסוף).
@@ -106,6 +106,7 @@ async function fuzz(atom, kind) {
     if (out && typeof out.then === 'function') { out.then(() => {}, () => {}); return { skip: 'אטום-אסינכרוני (Promise) — לא נבדק' }; }
     // פלט לא-בר-ייצוג ב-Dart (פונקציה/Date/מחלקה — למשל 'ab'.at) — השורה נשמטת ונספרת, לא האטום כולו
     if (out !== '__THROW__' && out !== undefined && (typeof out === 'function' || !isPlain(out))) { dropped++; continue; }
+    if (out !== '__THROW__') { const pj = projectToDart(out, RET); out = pj.v; projected += pj.n; }   // גבול-טיפוס-ההחזרה של Dart
     rows.push({ inp: inp0, out: out === undefined || out === '__THROW__' ? out : clone(out), tag, dLit });
   }
   if (!rows.length) return { skip: 'כל הפלטים לא-בני-ייצוג ב-Dart (פונקציה/Date/מחלקה)' };
@@ -113,11 +114,16 @@ async function fuzz(atom, kind) {
     : Number.isNaN(v) ? 'double.nan' : v === Infinity ? 'double.infinity' : v === -Infinity ? 'double.negativeInfinity' : String(v);
   const inLit = (v) => kind === 'obj' ? dartTyped(v, T0) : lit(v);
   const show = (v) => (kind === 'obj' ? JSON.stringify(v) : lit(v)).replace(/[\\'$]/g, '').slice(0, 80);
+  // קצה שבו ה-JS (האורקל) עצמו קורס = מחוץ-לחוזה: אין ערך-צפוי, ואין לדרוש מ-Dart לקרוס. לא נבדק — נספר (L43).
+  //   בזרעי-החוזה כן נבדק: שם קריסת-JS היא ההתנהגות המתועדת.
+  const isCrash = (r) => r.tag !== 'seed' && r.out === '__THROW__';
+  const isSoft = (r) => isCrash(r) || r.tag === 'swap';            // רץ ונספר, לא מפיל
+  const jsCrash = rows.filter(isCrash).length;
   const checks = rows.map((r, i) => {
     const exp = r.out === '__THROW__' ? null : r.out;
     return `  { dynamic got; try { got = ${fname}(${inLit(r.inp)}${r.dLit ?? dTail}); } catch(e){ got='__THROW__'; }
     final dynamic want = ${r.out === '__THROW__' ? "'__THROW__'" : (exp !== null && typeof exp === 'object') ? dartTyped(exp) : lit(exp)};
-    if (!_fzEq(got, want)) { print('MISMATCH[${i}:${r.tag}] in=${show(r.inp)} got=\$got want=\$want'); bad++; } }`;
+    if (!_fzEq(got, want)) { ${isCrash(r) ? `print('CRASHGAP[${i}]');` : r.tag === 'swap' ? `print('SWAPGAP[${i}] in=${show(r.inp)} got=\$got want=\$want');` : `print('MISMATCH[${i}:${r.tag}] in=${show(r.inp)} got=\$got want=\$want'); bad++;`} } }`;
   }).join('\n');
   let helpers = fs.readFileSync(new URL('./parity-ast.mjs', import.meta.url).pathname, 'utf8').match(/const H = `([^]*?)`;/)[1];
   // עוזר שהאטום כבר מגדיר בעצמו (_truthy/_falsy…) — לא להצהיר פעמיים ('already declared')
@@ -130,13 +136,26 @@ async function fuzz(atom, kind) {
   const tmp = path.join(os.tmpdir(), atom + '_fuzz.dart');
   fs.writeFileSync(tmp, src);
   const nPad = rows.filter(r => r.tag === 'pad').length;
-  const extra = kind === 'obj' ? ` (${rows.filter(r => r.tag === 'seed').length} זרעים + ${rows.filter(r => r.tag === 'edge').length} קצוות${nPad ? ` + ${nPad} בזנב-רתמה` : ''}${dropped ? `, ${dropped} נשמטו — מחוץ-לטיפוס/פלט-לא-JSON` : ''})`
+  const extra = kind === 'obj' ? ` (${rows.filter(r => r.tag === 'seed').length} זרעים + ${rows.filter(r => r.tag === 'edge').length} קצוות + ${rows.filter(r => r.tag === 'swap').length} החלפות-טיפוס${nPad ? ` + ${nPad} בזנב-רתמה` : ''}${dropped ? `, ${dropped} נשמטו — מחוץ-לטיפוס/פלט-לא-JSON` : ''})`
     : dropped ? ` (${dropped} נשמטו — פלט-לא-JSON)` : '';
-  try { execSync(`${DART} run ${tmp}`, { stdio: 'pipe' }); return { ok: rows.length, extra }; }
+  const crashTxt = '';
+  const projTxt = projected ? ` · ${projected} ערכי-null הוטלו ל-'' (String לא-nullable ב-Dart)` : '';
+  // החלפת-טיפוס (swap) — מחוץ-לחוזה: רץ ומדווח כספירה, לא מפיל (L43)
+  const cnt = (out, re) => String(out || '').split('\n').filter(l => re.test(l)).length;
+  const nSwap = rows.filter(r => r.tag === 'swap' && r.out !== '__THROW__').length;
+  const soft = (so) => {
+    const g = cnt(so, /SWAPGAP/), c = cnt(so, /CRASHGAP/);
+    return (jsCrash ? ` · JS-קורס (מחוץ-לחוזה): Dart קורס גם ב-${jsCrash - c}/${jsCrash}` : '')
+      + (nSwap ? ` · החלפת-טיפוס: ${nSwap - g}/${nSwap} תואמים` : '');
+  };
+  const hard = rows.filter(r => !isSoft(r)).length;                 // שורות שחייבות שקילות
+  try { const so = execSync(`${DART} run ${tmp}`, { stdio: 'pipe' });
+    if (!hard) return { skip: `אין שורה בת-חובה (כולן JS-קורס/החלפת-טיפוס)${soft(so)}` };
+    return { ok: hard, extra: extra + projTxt + soft(so) }; }
   catch (e) {
     const all = String(e.stdout || '').split('\n').filter(l => /MISMATCH/.test(l));
     const seedBad = all.filter(l => /:seed\]/.test(l)).length;   // pad/edge ⇒ קצוות
-    if (all.length) return { fail: all.slice(0, 3), seedBad, edgeBad: all.length - seedBad, n: rows.length };
+    if (all.length) return { fail: all.slice(0, 3), seedBad, edgeBad: all.length - seedBad, n: hard };
     // לא אי-התאמה — הבדיקה לא התקמפלה/רצה: לדווח את זה, לא "אי-התאמה" ריקה
     return { skip: 'הרצת-Dart נכשלה: ' + String(e.stderr || e.stdout || e.message).split('\n').find(l => /Error|error/.test(l))?.trim().slice(0, 120) };
   }

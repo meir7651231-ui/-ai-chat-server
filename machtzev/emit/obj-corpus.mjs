@@ -18,29 +18,32 @@ const key = (v) => JSON.stringify(v);
 const swap = (x) => x === null ? 0 : typeof x === 'string' ? 0 : typeof x === 'number' ? String(x) : typeof x === 'boolean' ? String(x)
   : Array.isArray(x) ? {} : [];
 
-/** מוטציות סביב זרע אחד (דטרמיניסטי, מוגבל). */
-export function mutate(seed, { maxKeys = 6 } = {}) {
+/** מוטציות סביב זרע אחד (דטרמיניסטי, מוגבל), מתויגות: swap=true ⇔ החלפת-טיפוס של שדה (מערך↔אובייקט,
+ *  מחרוזת↔מספר) — מחוץ-לחוזה (L43): מפתח חסר/null/ריק הם נתון-אמיתי, טיפוס-הפוך הוא לא. */
+export function mutateTagged(seed, { maxKeys = 6 } = {}) {
   const out = [];
+  const p = (v, sw = false) => out.push({ v, swap: sw });
   if (Array.isArray(seed)) {
-    out.push([]);
-    if (seed.length) out.push([clone(seed[0])], [...clone(seed), clone(seed[0])]);
+    p([]);
+    if (seed.length) { p([clone(seed[0])]); p([...clone(seed), clone(seed[0])]); }
     if (seed.length && seed[0] && typeof seed[0] === 'object' && !Array.isArray(seed[0]))
-      for (const el of mutate(seed[0], { maxKeys: 3 }).slice(1)) out.push([el, ...clone(seed.slice(1))]);
+      for (const el of mutateTagged(seed[0], { maxKeys: 3 }).slice(1)) p([el.v, ...clone(seed.slice(1))], el.swap);
     return out;
   }
   if (seed && typeof seed === 'object') {
-    out.push({});
+    p({});
     for (const k of Object.keys(seed).slice(0, maxKeys)) {
-      const del = clone(seed); delete del[k]; out.push(del);
-      out.push({ ...clone(seed), [k]: null });
-      out.push({ ...clone(seed), [k]: swap(seed[k]) });
-      if (typeof seed[k] === 'string' && seed[k] !== '') out.push({ ...clone(seed), [k]: '' });
-      if (typeof seed[k] === 'number' && seed[k] !== 0) out.push({ ...clone(seed), [k]: 0 });
-      if (Array.isArray(seed[k]) && seed[k].length) out.push({ ...clone(seed), [k]: [] });
+      const del = clone(seed); delete del[k]; p(del);
+      p({ ...clone(seed), [k]: null });
+      p({ ...clone(seed), [k]: swap(seed[k]) }, seed[k] !== null);
+      if (typeof seed[k] === 'string' && seed[k] !== '') p({ ...clone(seed), [k]: '' });
+      if (typeof seed[k] === 'number' && seed[k] !== 0) p({ ...clone(seed), [k]: 0 });
+      if (Array.isArray(seed[k]) && seed[k].length) p({ ...clone(seed), [k]: [] });
     }
   }
   return out;
 }
+export const mutate = (seed, opts) => mutateTagged(seed, opts).map(x => x.v);
 
 /** קריאות-בדיקה (מערכי-ארגומנטים) ⇒ שורות {inp, rest, tag}. זרע = קריאה אמיתית מהבדיקה (כל הארגומנטים);
  *  קצה = מוטציה בארגומנט-הראשון בלבד, שאר הארגומנטים של הזרע נשמרים (כדי שהפער ייוחס לקלט ולא לריפוד). */
@@ -55,15 +58,15 @@ export function buildObjCorpus(calls, { maxSeeds = 8, max = 60, restLen = 0 } = 
   const seeds = calls.filter(c => ok0(c) && c.slice(1, 1 + restLen).every(isPlain))
     .map(c => ({ inp: c[0], rest: c.slice(1, 1 + restLen) }));
   for (const s of seeds.slice(0, maxSeeds)) add(s.inp, s.rest, 'seed');
-  for (const s of seeds.slice(0, maxSeeds)) for (const m of mutate(s.inp)) add(m, s.rest, 'edge');
+  for (const s of seeds.slice(0, maxSeeds)) for (const m of mutateTagged(s.inp)) add(m.v, s.rest, m.swap ? 'swap' : 'edge');
   if (seeds.length) add(null, seeds[0].rest, 'edge');
   // נסיגה: שאר-הארגומנטים לא-JSON (callback…) ⇒ הקלט-הראשון אמיתי, הזנב סינתטי (rest=null ⇒ זנב-הרתמה) — תגית 'pad',
   //   פער בה נספר כקצה ולא כבאג-חוזה (הזנב אינו של הבדיקה)
   if (!seeds.length) {
     const pads = calls.filter(ok0).map(c => c[0]);
-    const addP = (inp) => { if (rows.length >= max || !isPlain(inp)) return; const k = key([inp, null]); if (seen.has(k)) return; seen.add(k); rows.push({ inp: clone(inp), rest: null, tag: 'pad' }); };
+    const addP = (inp, tag = 'pad') => { if (rows.length >= max || !isPlain(inp)) return; const k = key([inp, null]); if (seen.has(k)) return; seen.add(k); rows.push({ inp: clone(inp), rest: null, tag }); };
     for (const p of pads.slice(0, maxSeeds)) addP(p);
-    for (const p of pads.slice(0, maxSeeds)) for (const m of mutate(p)) addP(m);
+    for (const p of pads.slice(0, maxSeeds)) for (const m of mutateTagged(p)) addP(m.v, m.swap ? 'swap' : 'pad');
     if (pads.length) addP(null);
   }
   return rows;
@@ -144,3 +147,19 @@ bool _fzEq(dynamic a, dynamic b) {
   return a?.toString() == b?.toString();
 }
 `;
+
+/** הטלת הפלט-הצפוי לטיפוס-ההחזרה המוצהר של Dart: undefined/null בעמדת String לא-nullable ⇒ '' (Dart לא מסוגל
+ *  להחזיר שם null — זה גבול-טיפוס, לא פער-לוגיקה). מחזיר {v, n} — n = מספר ההטלות, מדווח (לא מוסתר). */
+export function projectToDart(v, T) {
+  let n = 0;
+  const go = (x, t) => {
+    if (!t) return x;
+    if ((x === null || x === undefined) && t.base === 'String' && !t.nullable) { n++; return ''; }
+    if (Array.isArray(x) && (t.base === 'List' || t.base === 'Iterable') && t.args[0]) return x.map(e => go(e, t.args[0]));
+    if (x && typeof x === 'object' && !Array.isArray(x) && t.base === 'Map' && t.args[1])
+      return Object.fromEntries(Object.entries(x).map(([k, e]) => [k, go(e, t.args[1])]));
+    return x;
+  };
+  const out = go(v, T);
+  return { v: out, n };
+}

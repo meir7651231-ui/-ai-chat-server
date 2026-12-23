@@ -1,7 +1,7 @@
 // בדיקות לקורפוס-האובייקטים של fuzz-parity — node --test machtzev/emit/obj-corpus.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mutate, buildObjCorpus, parseDartType, paramType, conforms, dartTyped, isPlain, clone } from './obj-corpus.mjs';
+import { mutate, mutateTagged, buildObjCorpus, parseDartType, paramType, conforms, dartTyped, isPlain, clone, projectToDart } from './obj-corpus.mjs';
 
 test('mutate: אובייקט ⇒ {} + מחיקה/null/החלפת-טיפוס לכל מפתח, בלי לשנות את הזרע', () => {
   const seed = { a: 'x', n: 5, l: [1] };
@@ -85,11 +85,29 @@ test('dartTyped: Map עם מפתח לא-String ⇒ מפתח-ספרות חוזר 
 
 test('buildObjCorpus: זנב לא-JSON ⇒ נסיגה לתגית pad (קלט אמיתי, rest=null)', () => {
   const rows = buildObjCorpus([[{ a: 1 }, () => 1]], { restLen: 1 });
-  assert.ok(rows.length > 1 && rows.every(r => r.tag === 'pad' && r.rest === null));
+  assert.ok(rows.length > 1 && rows.every(r => ['pad', 'swap'].includes(r.tag) && r.rest === null));
+  assert.ok(rows.some(r => r.tag === 'pad') && rows.some(r => r.tag === 'swap'));
   assert.deepEqual(rows[0].inp, { a: 1 });
 });
 
 test('clone: NaN/Infinity בתוך אובייקט נשמרים; שדה undefined נשמט', () => {
   const c = clone({ a: NaN, b: [Infinity, -Infinity], u: undefined });
   assert.ok(Number.isNaN(c.a)); assert.deepEqual(c.b, [Infinity, -Infinity]); assert.ok(!('u' in c));
+});
+
+test('mutateTagged: רק החלפת-טיפוס מסומנת swap; מחיקה/null/ריק — לא', () => {
+  const ms = mutateTagged({ a: 'x', l: [1], z: null });
+  assert.deepEqual(ms.filter(m => m.swap).map(m => m.v), [{ a: 0, l: [1], z: null }, { a: 'x', l: {}, z: null }]);
+  assert.ok(ms.filter(m => !m.swap).some(m => m.v.a === null));
+  assert.ok(ms.filter(m => !m.swap).some(m => !('l' in m.v)));
+  const arr = mutateTagged([{ a: 'x' }]);
+  assert.ok(arr.some(m => m.swap && m.v[0].a === 0));                       // swap מתפשט לאיבר-מערך
+});
+
+test('projectToDart: null/undefined בעמדת String לא-nullable ⇒ \'\', ונספר; nullable/dynamic — לא נוגע', () => {
+  assert.deepEqual(projectToDart({ a: undefined, b: 'x' }, parseDartType('Map<String, String>')), { v: { a: '', b: 'x' }, n: 1 });
+  assert.deepEqual(projectToDart([[null, 'a']], parseDartType('List<List<String>>')), { v: [['', 'a']], n: 1 });
+  assert.deepEqual(projectToDart({ a: null }, parseDartType('Map<String, String?>')), { v: { a: null }, n: 0 });
+  assert.deepEqual(projectToDart({ a: null }, parseDartType('dynamic')), { v: { a: null }, n: 0 });
+  assert.deepEqual(projectToDart(null, parseDartType('String')), { v: '', n: 1 });
 });
