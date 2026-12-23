@@ -11,6 +11,8 @@ const ROOT = new URL('../../', import.meta.url).pathname;
 
 /** מטא-הזנבות של הקציר האחרון: fnName ⇒ { tail:any[], simple:boolean } */
 export const twinMeta = new Map();
+// עטיפת-שקעים (לא נשמר ל-twin-tails.json): name ⇒ { rest: N-1 ארגומנטים-מקוריים, socks: ערכי-השקעים }
+export const twinWrap = new Map();
 
 /** ערך-JS ⇒ ליטרל-Dart (רק לזנבות simple). top=true מוסיף const לאוספים. */
 export const dartLit = (v, top = true) => {
@@ -81,17 +83,19 @@ const evalIn = (expr, ctx) => Function('ctx', 'with(ctx){ return (' + expr + ');
 
 // תחום-הקלט שבדיקת-האטום עצמה מזינה לפרמטר-הראשון ('str' | 'num' | 'obj' | null) — לפאזרים:
 // מזינים רק בתחום שהבדיקה מבססת (מחרוזת לפונקציה-של-אובייקט = רעש, לא אי-התאמה).
-export function testArgDomain(base, fnName) {
+// קריאות-הבדיקה המלאות (כל הארגומנטים, מוערכים) — זרעי-חוזה אמיתיים לפאזר
+export function testArgCalls(base, fnName) {
   let tt;
-  try { tt = fs.readFileSync(path.join(ROOT, 'new/atoms', base + '.test.mjs'), 'utf8'); } catch { return null; }
+  try { tt = fs.readFileSync(path.join(ROOT, 'new/atoms', base + '.test.mjs'), 'utf8'); } catch { return []; }
   const clean = tt.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/[^\n]*/g, '$1');
   const re = new RegExp(`(?<![\\w.$])${fnName}\\(`, 'g');
-  const seen = new Set();
+  const out = [];
   let ctx = null, m;
   while ((m = re.exec(clean))) {
     const end = balanced(clean, m.index + m[0].length);
     if (end < 0) continue;
-    const a0 = splitTop(clean.slice(m.index + m[0].length, end))[0];
+    const args = splitTop(clean.slice(m.index + m[0].length, end));
+    const a0 = args[0];
     if (!a0) continue;
     if (ctx === null) ctx = buildCtx(clean);
     // קריאה בתוך לולאת-טבלה (`for (const [x, w] of C)`) — מציבים כל שורה ומעריכים את הארגומנט
@@ -109,12 +113,23 @@ export function testArgDomain(base, fnName) {
       }
     } else envs.push(ctx);
     for (const e of envs) {
-      let v;
-      try { v = a0.startsWith('...') ? evalIn(a0.slice(3), e)?.[0] : evalIn(a0, e); } catch { continue; }
-      if (v === null || v === undefined) continue;
-      seen.add(typeof v === 'string' ? 'str' : typeof v === 'number' ? 'num' : typeof v === 'object' ? 'obj' : typeof v);
+      let vs;
+      try {
+        vs = a0.startsWith('...') && args.length === 1 ? [...(evalIn(a0.slice(3), e) || [])]
+          : args.some(x => x.startsWith('...')) ? [evalIn(a0, e)] : args.map(x => evalIn(x, e));
+      } catch {
+        try { vs = [a0.startsWith('...') ? evalIn(a0.slice(3), e)?.[0] : evalIn(a0, e)]; } catch { continue; }
+      }
+      if (vs[0] === null || vs[0] === undefined) continue;
+      out.push(vs);
     }
   }
+  return out;
+}
+export function testArgSamples(base, fnName) { return testArgCalls(base, fnName).map(c => c[0]); }
+export function testArgDomain(base, fnName) {
+  const seen = new Set(testArgSamples(base, fnName).map(v =>
+    typeof v === 'string' ? 'str' : typeof v === 'number' ? 'num' : typeof v === 'object' ? 'obj' : typeof v));
   if (seen.size === 1) return [...seen][0];
   if (seen.has('str')) return 'str';     // מעורב (מחרוזת ואובייקט, כמו resolve-localized) — לפחות תחום-המחרוזת בר-בדיקה
   if (seen.has('num')) return 'num';
@@ -157,6 +172,7 @@ async function replayCapture(base, fnName, testSrc) {
 export async function buildTwinRegistry(fns, { persist = true } = {}) {
   const twins = new Map();
   twinMeta.clear();
+  twinWrap.clear();
   for (const f of fns) {
     const base = path.basename(f.file).replace(/\.dart$/, '');
     const tp = path.join(ROOT, 'new/atoms', base + '.mjs');
@@ -193,6 +209,7 @@ export async function buildTwinRegistry(fns, { persist = true } = {}) {
           const nOrig = Number((wm[1].match(/(\d+)\s*-\s*a\.length/) || [])[1]);
           if (ok && Number.isInteger(nOrig)) { padN = Math.max(0, nOrig - 1); extra = [...Array(padN).fill(undefined), ...vals]; }
           else if (ok) extra = vals;
+          if (ok) twinWrap.set(f.name, { rest: padN, socks: vals });
         }
       }
       // 🌾 קציר-פיקסצ'רים: אין עטיפה והמנוע רב-פרמטרי ⇒ קריאת-העבודה הראשונה בבדיקה
