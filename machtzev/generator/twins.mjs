@@ -111,7 +111,8 @@ async function replayCapture(base, fnName, testSrc) {
   } finally { try { fs.unlinkSync(runner); } catch { } }
 }
 
-export async function buildTwinRegistry(fns) {
+// persist=false: בלי לכתוב twin-tails.json (לכלים שבונים רישום-חלקי, כמו fuzz-parity — אחרת הקובץ נדרס בחלקי).
+export async function buildTwinRegistry(fns, { persist = true } = {}) {
   const twins = new Map();
   twinMeta.clear();
   for (const f of fns) {
@@ -186,7 +187,7 @@ export async function buildTwinRegistry(fns) {
     } catch { }
   }
   // ידע-הזנבות נשמר לקריאה סינכרונית (המחולל קורא בלי לייבא 1,100 מודולים)
-  try {
+  if (persist) try {
     const out = {};
     for (const [n, meta] of twinMeta) out[n] = meta;
     fs.writeFileSync(path.join(ROOT, 'machtzev/generator/knowledge/twin-tails.json'), JSON.stringify(out, null, 1));
