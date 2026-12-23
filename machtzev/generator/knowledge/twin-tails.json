@@ -1,11 +1,13 @@
 {
  "academicYearLabel": {
   "tail": [
+   null,
    {
     "k1": 100
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "adarNorm": {
   "tail": [
@@ -49,14 +51,23 @@
  },
  "annualAllLines": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "אין תורמים עם תרומות בשנת "
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 6
  },
  "annualReportLines": {
   "tail": [
+   null,
+   null,
    {
     "k1": "        דוח תרומות שנתי — שנת ",
     "k2": "הארגון: ",
@@ -75,7 +86,8 @@
     "k15": 12
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "applyAyinNames": {
   "tail": [],
@@ -84,13 +96,16 @@
  },
  "applyAyinSheet": {
   "tail": [
+   null,
+   null,
    {
     "k1": "eyes",
     "k2": "answer",
     "k3": "done"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "applyConfig": {
   "tail": [],
@@ -104,6 +119,7 @@
  },
  "applyMetaPartial": {
   "tail": [
+   null,
    {
     "k1": "orgName",
     "k2": "orgSite",
@@ -122,7 +138,8 @@
     "k15": "shopReceiptSeq"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "applyOutcome": {
   "tail": [],
@@ -165,13 +182,16 @@
  },
  "auditReportLines": {
   "tail": [
+   null,
+   null,
    {
     "k1": "דוח תקינות נתונים — ",
     "k2": "מאור החסד",
     "k3": "הופק: "
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "ayinActionVisible": {
   "tail": [
@@ -193,6 +213,8 @@
  },
  "ayinAdvanceLabel": {
   "tail": [
+   null,
+   null,
    {
     "k1": "new",
     "k2": "lead",
@@ -203,7 +225,8 @@
     "k7": "📞 דחיפה ללוח"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "balanceOf": {
   "tail": [],
@@ -212,6 +235,9 @@
  },
  "beneficiaryLabel": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "entity.familyOf",
     "k2": "משפחת",
@@ -220,7 +246,8 @@
     "k5": " לא ידועה"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "boqTotal": {
   "tail": [],
@@ -229,6 +256,10 @@
  },
  "buildCourseDailyRows": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    [
     "ראשון",
     "שני",
@@ -265,10 +296,15 @@
     "k24": 500
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "buildIcs": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "BEGIN:VCALENDAR",
     "k2": "VERSION:2.0",
@@ -291,10 +327,17 @@
     "k19": 3600000
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "buildMonthGrid": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "long",
     "k2": "numeric",
@@ -304,7 +347,8 @@
     "k6": 31
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 6
  },
  "buildTzGrid": {
   "tail": [],
@@ -321,6 +365,8 @@
  },
  "callerKindLabel": {
   "tail": [
+   null,
+   null,
    {
     "k1": "family",
     "k2": "entity.family",
@@ -339,15 +385,19 @@
     "k15": "רכז/ת"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "campaignProgress": {
   "tail": [
+   null,
+   null,
    {
     "k1": 100
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "campaignTotal": {
   "tail": [
@@ -362,6 +412,11 @@
  },
  "changePassword": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "אין משתמש מחובר — התחברו ונסו שוב",
     "k2": "auth/wrong-password",
@@ -372,7 +427,8 @@
     "k7": "הסיסמה החדשה חלשה מדי — לפחות 6 תווים"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 5
  },
  "chargeDedupKey": {
   "tail": [
@@ -385,14 +441,18 @@
  },
  "chargeToHist": {
   "tail": [
+   null,
+   null,
    {
     "k1": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "chipStyle": {
   "tail": [
+   null,
    {
     "k1": "inline-block",
     "k2": "nowrap",
@@ -401,7 +461,8 @@
     "k5": 700
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "cloudCfgCacheKey": {
   "tail": [
@@ -421,11 +482,15 @@
  },
  "cockpitAtRisk": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 60
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "cockpitCsvRows": {
   "tail": [
@@ -443,11 +508,13 @@
  },
  "cockpitDaysSince": {
   "tail": [
+   null,
    {
     "k1": 86400000
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "cockpitWorkListText": {
   "tail": [
@@ -462,11 +529,14 @@
  },
  "colPath": {
   "tail": [
+   null,
+   null,
    {
     "k1": "orgs/"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "colRefToIndex": {
   "tail": [
@@ -478,31 +548,52 @@
  },
  "collectionScoreDelta": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": 86400000
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "componentRedeemedNow": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "holidayGift"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 6
  },
  "composeSmtpUrl": {
   "tail": [
+   null,
+   null,
    {
     "k1": "smtps",
     "k2": "smtp"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "computeQuote": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "module",
     "k2": "integration",
@@ -511,7 +602,8 @@
     "k5": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 6
  },
  "cooldownForFails": {
   "tail": [
@@ -525,6 +617,11 @@
  },
  "coordinatorPrintLines": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "home",
     "k2": "office",
@@ -538,7 +635,8 @@
     "k10": 30
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 5
  },
  "coordinatorTotal": {
   "tail": [],
@@ -552,6 +650,9 @@
  },
  "courseDateError": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "entity.course",
     "k2": "חוג",
@@ -559,15 +660,21 @@
     "k4": " לא יופיע בלוח. תקנו את התאריכים"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "courseFitsMember": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "all"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "coursesOfTeacher": {
   "tail": [],
@@ -599,13 +706,16 @@
  },
  "dayProgress": {
   "tail": [
+   null,
+   null,
    {
     "k1": "pickup",
     "k2": "enroute",
     "k3": "delivered"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "decodeCsvBuffer": {
   "tail": [
@@ -670,11 +780,15 @@
  },
  "deliverReceipt": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "pdf"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "deliveriesOfDay": {
   "tail": [
@@ -684,14 +798,22 @@
  },
  "deliveryListLines": {
   "tail": [
+   null,
    {
     "k1": " מסירות)"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "detectRecurringHok": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "card",
     "k2": "הו״ק ",
@@ -703,7 +825,8 @@
     "k8": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 6
  },
  "diffDb": {
   "tail": [],
@@ -712,6 +835,10 @@
  },
  "distributionListLines": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "רשימת חלוקה — ",
     "k2": "active",
@@ -720,28 +847,39 @@
     "k5": 30
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "docSkey": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "supporters",
     "k2": "events",
     "k3": "string"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "donAllowedKeys": {
   "tail": [
+   null,
    {
     "k1": 29
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "donCalMonthLine": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "אין ",
     "k2": "entity.donations",
@@ -751,7 +889,8 @@
     "k6": "סכומים מהקובץ ההיסטורי"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "donationPartitionDiff": {
   "tail": [],
@@ -765,11 +904,15 @@
  },
  "doneTodayFor": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "dupFieldValue": {
   "tail": [],
@@ -778,11 +921,14 @@
  },
  "duplicateCourse": {
   "tail": [
+   null,
+   null,
    {
     "k1": " (עותק)"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "effectiveConfigFor": {
   "tail": [],
@@ -791,22 +937,31 @@
  },
  "effectivePrice": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 100
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "eligibleAssignmentsForDay": {
   "tail": [
+   null,
    {
     "k1": "active"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "employeeSignUpError": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "כתובת האימייל אינה תקינה",
     "k2": "מספר טלפון תקין הוא שדה חובה",
@@ -814,7 +969,8 @@
     "k4": "קוד-ההזמנה מהמנהל הוא שדה חובה"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "encryptExistingCloud": {
   "tail": [],
@@ -823,12 +979,14 @@
  },
  "enrollCount": {
   "tail": [
+   null,
    {
     "k1": "ended",
     "k2": "wait"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "enrollStatusMeta": {
   "tail": [
@@ -849,6 +1007,8 @@
  },
  "enrollSummary": {
   "tail": [
+   null,
+   null,
    {
     "k1": "פעיל",
     "k2": "מושהה",
@@ -856,17 +1016,21 @@
     "k4": "רשימת-המתנה"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "enrollmentPaidStatus": {
   "tail": [
+   null,
+   null,
    {
     "k1": "paid",
     "k2": "partial",
     "k3": "unpaid"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "enrollmentQuote": {
   "tail": [],
@@ -875,21 +1039,25 @@
  },
  "envPath": {
   "tail": [
+   null,
    {
     "k1": "_enc/envelope",
     "k2": "orgs/",
     "k3": "/_enc/envelope"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "evLabel": {
   "tail": [
+   null,
    {
     "k1": "custom"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "excelSerialToIso": {
   "tail": [
@@ -907,13 +1075,21 @@
  },
  "explainOne": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "⚠️ תצורה לא-תקינה: ",
     "k2": "invalid",
     "k3": 400
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 7
  },
  "famEnrollments": {
   "tail": [
@@ -932,12 +1108,14 @@
  },
  "familyContext": {
   "tail": [
+   null,
    {
     "k1": "delivered",
     "k2": "active"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "faviconDataUri": {
   "tail": [
@@ -951,12 +1129,14 @@
  },
  "featLabel": {
   "tail": [
+   null,
    {
     "k1": "nav.ayin",
     "k2": "מעקב טיפול"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "featureOn": {
   "tail": [],
@@ -985,6 +1165,8 @@
  },
  "findCaller": {
   "tail": [
+   null,
+   null,
    {
     "k1": "family",
     "k2": "families",
@@ -997,10 +1179,15 @@
     "k9": "tzedaka"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "finderAxisValue": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "city",
     "k2": "comm",
@@ -1023,7 +1210,8 @@
     "k19": 700
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "finderMatches": {
   "tail": [],
@@ -1058,12 +1246,14 @@
  },
  "foreignHost": {
   "tail": [
+   null,
    {
     "k1": "localhost",
     "k2": ".local"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "formatIsraeliPhone": {
   "tail": [
@@ -1075,20 +1265,29 @@
  },
  "freshNextYearEnrollment": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "active"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "freshenDemoDb": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 86400000,
     "k2": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "fullDbDiff": {
   "tail": [],
@@ -1097,11 +1296,13 @@
  },
  "gemYear": {
   "tail": [
+   null,
    {
     "k1": 1000
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "gem": {
   "tail": [
@@ -1209,19 +1410,25 @@
  },
  "groupLabelOf": {
   "tail": [
+   null,
    {
     "k1": "קבוצה "
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "groupOptionsOf": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": " · יום "
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "guardExport": {
   "tail": [],
@@ -1230,6 +1437,8 @@
  },
  "hebAnnualEq": {
   "tail": [
+   null,
+   null,
    {
     "k1": "Adar",
     "k2": "Adar I",
@@ -1237,10 +1446,14 @@
     "k4": 30
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "hebDateFull": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "he-u-ca-hebrew",
     "k2": "long",
@@ -1248,10 +1461,13 @@
     "k4": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "hebMonthsOf": {
   "tail": [
+   null,
+   null,
    [
     "Tishri",
     "Heshvan",
@@ -1282,13 +1498,16 @@
     "Elul"
    ]
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "hebPartsOfIso": {
   "tail": [
+   null,
    3000
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "hebParts": {
   "tail": [
@@ -1316,13 +1535,15 @@
  },
  "hokEffectivelyActive": {
   "tail": [
+   null,
    {
     "k1": "נדרים",
     "k2": "סולה",
     "k3": 12
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "hokMethodLabel": {
   "tail": [
@@ -1340,12 +1561,15 @@
  },
  "hokRecordedThisMonth": {
   "tail": [
+   null,
+   null,
    {
     "k1": "נדרים",
     "k2": "סולה"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "holidayAllowed": {
   "tail": [],
@@ -1362,6 +1586,9 @@
  },
  "holidayOf": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "Tevet",
     "k2": "Kislev",
@@ -1383,17 +1610,21 @@
     "k18": 11
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "icsFeedUrl": {
   "tail": [
+   null,
+   null,
    {
     "k1": "https://us-central1-",
     "k2": ".cloudfunctions.net/icsFeed?org=",
     "k3": "&key="
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "importableContacts": {
   "tail": [],
@@ -1422,6 +1653,9 @@
  },
  "integerInWords": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "אפס",
     "k2": "מיליון",
@@ -1432,7 +1666,8 @@
     "k7": 1000
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "integrationOn": {
   "tail": [],
@@ -1441,14 +1676,19 @@
  },
  "integrationSetting": {
   "tail": [
+   null,
+   null,
    {
     "k1": "string"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "churnFromScan": {
   "tail": [
+   null,
+   null,
    {
     "k1": 365,
     "k2": 30,
@@ -1456,35 +1696,49 @@
     "k4": 50
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "dayDiff": {
   "tail": [
+   null,
    {
     "k1": 86400000,
     "k2": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "donorIntel": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": 12
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "donorScan": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 12
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "forecastFromScan": {
   "tail": [
+   null,
+   null,
    {
     "k1": 86400000,
     "k2": 365,
@@ -1495,10 +1749,13 @@
     "k7": 25
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "rfmFromScan": {
   "tail": [
+   null,
+   null,
    {
     "k1": 30,
     "k2": 350,
@@ -1525,7 +1782,8 @@
     "k23": 99999
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "trendFromScan": {
   "tail": [
@@ -1580,11 +1838,13 @@
  },
  "isHebLeapYear": {
   "tail": [
+   null,
    {
     "k1": "Adar I"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "isJunkContact": {
   "tail": [],
@@ -1626,12 +1886,14 @@
  },
  "itemLabel": {
   "tail": [
+   null,
    {
     "k1": "entity.ayinItem",
     "k2": "שם לטיפול"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "itemOf": {
   "tail": [
@@ -1660,6 +1922,9 @@
  },
  "lessonsInTerm": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "week",
     "k2": "month",
@@ -1672,7 +1937,8 @@
     "k9": "year"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "levenshtein": {
   "tail": [],
@@ -1702,12 +1968,15 @@
  },
  "makeupEligibility": {
   "tail": [
+   null,
+   null,
    {
     "k1": "noshow",
     "k2": 48
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "mapsRouteUrl": {
   "tail": [
@@ -1721,33 +1990,45 @@
  },
  "matchIncomingToPlanned": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 100,
     "k2": 10,
     "k3": 60
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "maxDiscountPct": {
   "tail": [
+   null,
    {
     "k1": 100
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "mergeDonationsPreserving": {
   "tail": [
+   null,
+   null,
    {
     "k1": "supporters",
     "k2": "number"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "mergeFamiliesByFields": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "kidsHome",
     "k2": "kidsMarried",
@@ -1769,10 +2050,13 @@
     "k18": "notes"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "mergeFamilies": {
   "tail": [
+   null,
+   null,
    {
     "k1": "active",
     "k2": "pending",
@@ -1780,7 +2064,8 @@
     "k4": "| מוזג: "
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "mergeFamilyImport": {
   "tail": [],
@@ -1804,6 +2089,11 @@
  },
  "mergeSupportersByFields": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "name",
     "k2": "phone",
@@ -1816,7 +2106,8 @@
     "k9": "notes"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 5
  },
  "mergeSupportersGroup": {
   "tail": [],
@@ -1825,31 +2116,39 @@
  },
  "metaPath": {
   "tail": [
+   null,
    {
     "k1": "meta/org",
     "k2": "orgs/",
     "k3": "/meta/org"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "migrateSupportersToKeyed": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "supporters",
     "k2": "events",
     "k3": 400
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "minToHM": {
   "tail": [
+   null,
    {
     "k1": 60
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "modelMeta": {
   "tail": [
@@ -2081,13 +2380,17 @@
  },
  "nextClosure": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "default",
     "k2": "Asia/Jerusalem",
     "k3": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "nextStage": {
   "tail": [],
@@ -2111,15 +2414,21 @@
  },
  "normalizePrices": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "object",
     "k2": "number"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "normalizeTelephony": {
   "tail": [
+   null,
+   null,
    [
     "sim",
     "virtual",
@@ -2135,7 +2444,8 @@
     "k7": 20
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "numMatch": {
   "tail": [],
@@ -2154,6 +2464,7 @@
  },
  "orbitTheme": {
   "tail": [
+   null,
    {
     "k1": "#ffffff",
     "k2": "Ice",
@@ -2177,7 +2488,8 @@
     "k20": 265
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "orgEnabledModules": {
   "tail": [
@@ -2196,20 +2508,27 @@
  },
  "orgJoinLink": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "?org=",
     "k2": "&join="
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "orgLink": {
   "tail": [
+   null,
+   null,
    {
     "k1": "?org="
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "orgSlugFromUrl": {
   "tail": [
@@ -2256,6 +2575,8 @@
  },
  "parseAyinSheet": {
   "tail": [
+   null,
+   null,
    {
     "k1": "הקובץ ריק או לא בפורמט CSV",
     "k2": "תומכת",
@@ -2273,10 +2594,15 @@
     "k14": "חסרות עמודות \"שם למסירה\" ו/או \"כמה עיניים\""
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "parseFamiliesCsv": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "שם פרטי שם משפחה",
     "k2": "#NAME?",
@@ -2300,7 +2626,8 @@
     "k20": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "parseJoinFullCode": {
   "tail": [],
@@ -2319,6 +2646,9 @@
  },
  "payLink": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "%7Bamount%7D",
     "k2": "{amount}",
@@ -2329,7 +2659,8 @@
     "k7": 100
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "phoneIssue": {
   "tail": [
@@ -2360,16 +2691,25 @@
  },
  "planAddName": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "הקלידו שם לפני ההוספה",
     "k2": "השם \"",
     "k3": "\" כבר ברשימה"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 5
  },
  "planAyinAdvance": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "new",
     "k2": "lead",
@@ -2384,10 +2724,12 @@
     "k11": "נרשם — נכנס ללוח: "
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "planDemoCleanup": {
   "tail": [
+   null,
    {
     "k1": "name",
     "k2": "father",
@@ -2434,10 +2776,13 @@
     "k43": "tzCoordinators"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "planLabelOf": {
   "tail": [
+   null,
+   null,
    {
     "k1": "punch",
     "k2": "כרטיסייה · ",
@@ -2448,10 +2793,15 @@
     "k7": " חיס׳"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "planNedarimSync": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "extId",
     "k2": "phone",
@@ -2461,7 +2811,8 @@
     "k6": 40
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "planSupporterImport": {
   "tail": [],
@@ -2484,28 +2835,48 @@
  },
  "activeByMonth": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": 12
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "portfolioIntel": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    60
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "presentsInMonth": {
   "tail": [
+   null,
    {
     "k1": "string"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "previewTelephony": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "sim",
     "k2": "virtual",
@@ -2516,7 +2887,8 @@
    },
    "050-1234567"
   ],
-  "simple": true
+  "simple": true,
+  "pad": 8
  },
  "priceSuffix": {
   "tail": [
@@ -2551,28 +2923,38 @@
  },
  "publicSiteOn": {
   "tail": [
+   null,
    {
     "k1": "shell.publicsite"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "publishIcsFeed": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "לוח-השנה גדול מדי לפרסום כפיד — פנו לתמיכה",
     "tbl1": 900000
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "punchConfirmStep": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 3000
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "purposeKeyOf": {
   "tail": [
@@ -2584,34 +2966,58 @@
  },
  "pushAuditRing": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "auditlog",
     "tbl1": 500
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 6
  },
  "pushDiff": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": 400
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 8
  },
  "pushDonations": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": 400
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 5
  },
  "pushNav": {
   "tail": [
+   null,
    20
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "pushRecent": {
   "tail": [
@@ -2621,30 +3027,37 @@
  },
  "rangeLabel": {
   "tail": [
+   null,
    {
     "k1": "כל התאריכים",
     "k2": "מ-",
     "k3": "עד "
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "readCloudEnvelope": {
   "tail": [
+   null,
+   null,
    {
     "k1": "object"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "readIcsFeedToken": {
   "tail": [
+   null,
    {
     "k1": "icsFeeds",
     "k2": "string"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "reassembleDonations": {
   "tail": [
@@ -2685,14 +3098,18 @@
  },
  "receiptFmtOf": {
   "tail": [
+   null,
+   null,
    {
     "k1": "core.receipt.pdf"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "receiptHtml": {
   "tail": [
+   null,
    {
     "k1": "&amp;",
     "k2": "<div class=\"ln\">",
@@ -2713,10 +3130,15 @@
     "k17": "</div></body></html>"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "receiptLines": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "העתק נאמן למקור",
     "k2": "מקור",
@@ -2749,10 +3171,14 @@
     "k29": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "receiptVerifyCode": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 10,
     "k2": 2166136261,
@@ -2760,7 +3186,8 @@
     "k4": 36
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "reenrollCounts": {
   "tail": [
@@ -2830,6 +3257,9 @@
  },
  "resetPassword": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "auth/user-not-found",
     "k2": "לא נמצא משתמש עם האימייל הזה",
@@ -2837,23 +3267,30 @@
     "k4": "כתובת האימייל אינה תקינה"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "resolveEnrollFamily": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "__new"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "resolveLocalized": {
   "tail": [
+   null,
    {
     "k1": "string"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "resolveOrgConfig": {
   "tail": [],
@@ -2862,21 +3299,25 @@
  },
  "revertPatch": {
   "tail": [
+   null,
    {
     "k1": "answer"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "roleOf": {
   "tail": [
+   null,
    {
     "k1": "staff",
     "k2": "admin",
     "k3": "teacher"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "roomInfoLabel": {
   "tail": [
@@ -2892,11 +3333,14 @@
  },
  "roomsNow": {
   "tail": [
+   null,
+   null,
    {
     "k1": 60
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "round2": {
   "tail": [
@@ -2908,27 +3352,34 @@
  },
  "ruleExact": {
   "tail": [
+   null,
    {
     "k1": 100
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "ruleSkeleton": {
   "tail": [
+   null,
    {
     "k1": 58
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "ruleTypo": {
   "tail": [
+   null,
+   null,
    {
     "k1": 52
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "safeHttpsUrl": {
   "tail": [
@@ -2945,6 +3396,7 @@
  },
  "sanitizeIncoming": {
   "tail": [
+   null,
    {
     "k1": "members",
     "k2": "docs",
@@ -2959,26 +3411,36 @@
     "k11": "waits"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "sanitizePhotos": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 460000
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "sanitizeSupportText": {
   "tail": [
+   null,
    {
     "k1": 2000
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "scheduleClashText": {
   "tail": [
+   null,
+   null,
+   null,
    [
     "ראשון",
     "שני",
@@ -2993,7 +3455,8 @@
     "k3": "\" — יום "
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "scheduleTasks": {
   "tail": [
@@ -3005,6 +3468,11 @@
  },
  "matchSegment": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "atrisk",
     "k2": "goldsilent",
@@ -3016,17 +3484,21 @@
     "k8": 365
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 5
  },
  "segulaTitle": {
   "tail": [
+   null,
+   null,
    {
     "k1": "🎯 סיום סגולה",
     "k2": "🕯 סגולה",
     "k3": " · יום "
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "setAuditContext": {
   "tail": [
@@ -3054,12 +3526,14 @@
  },
  "sheetRoster": {
   "tail": [
+   null,
    {
     "k1": "ended",
     "k2": "wait"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "sheetSummary": {
   "tail": [
@@ -3077,6 +3551,11 @@
  },
  "signUpError": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "שם הארגון הוא שדה חובה",
     "k2": "שם איש הקשר הוא שדה חובה",
@@ -3086,7 +3565,8 @@
     "k6": "הסיסמאות אינן זהות"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 5
  },
  "siteDonateUrl": {
   "tail": [
@@ -3108,6 +3588,7 @@
  },
  "sitePalette": {
   "tail": [
+   null,
    {
     "k1": 255,
     "k2": 60,
@@ -3118,7 +3599,8 @@
     "k7": 300
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "siteUi": {
   "tail": [],
@@ -3127,6 +3609,7 @@
  },
  "siteVocab": {
   "tail": [
+   null,
    {
     "k1": "Get in touch",
     "k2": "צרו קשר",
@@ -3142,7 +3625,8 @@
     "k12": "התרומה שלך"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "sizeLabel": {
   "tail": [
@@ -3165,6 +3649,7 @@
  },
  "slugify": {
   "tail": [
+   null,
    {
     "א": "a",
     "ב": "b",
@@ -3198,15 +3683,21 @@
     "k1": "org"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "smartScore": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": 100
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "smtpHostFor": {
   "tail": [
@@ -3241,11 +3732,15 @@
  },
  "spotlightBox": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "stageIndex": {
   "tail": [
@@ -3261,6 +3756,8 @@
  },
  "stageLabel": {
   "tail": [
+   null,
+   null,
    {
     "k1": "חדש",
     "k2": "בהכנה",
@@ -3270,16 +3767,22 @@
     "k6": "ayin.stage."
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "staleBoxes": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "home",
     "k2": 90
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "startCampaign": {
   "tail": [
@@ -3304,11 +3807,15 @@
  },
  "stepScale": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "stripAuditMeta": {
   "tail": [
@@ -3337,11 +3844,14 @@
  },
  "strongMatchForCharge": {
   "tail": [
+   null,
+   null,
    {
     "k1": "ext:"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "studentHistoryText": {
   "tail": [
@@ -3359,6 +3869,9 @@
  },
  "suggestions": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "active",
     "k2": "shop",
@@ -3391,15 +3904,18 @@
     "k29": 30
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "supAllowedKeys": {
   "tail": [
+   null,
    {
     "k1": 29
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "supDupFieldValue": {
   "tail": [
@@ -3456,21 +3972,26 @@
  },
  "sup12m": {
   "tail": [
+   null,
+   null,
    {
     "k1": 365
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "supportDayLabel": {
   "tail": [
+   null,
    {
     "k1": "היום",
     "k2": "אתמול",
     "k3": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "supportMsgTime": {
   "tail": [
@@ -3482,20 +4003,24 @@
  },
  "supportPreview": {
   "tail": [
+   null,
    {
     "k1": 40
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "supportUnread": {
   "tail": [
+   null,
    {
     "k1": "admin",
     "k2": "number"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "supporterVisibleForDesignations": {
   "tail": [],
@@ -3518,12 +4043,17 @@
  },
  "taskStatsFor": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": 10,
     "k2": 86400000
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "teacherIdOf": {
   "tail": [
@@ -3533,6 +4063,8 @@
  },
  "telephonyToTenant": {
   "tail": [
+   null,
+   null,
    {
     "k1": "sim-in-gateway",
     "k2": "customer-forward",
@@ -3552,7 +4084,8 @@
     "k16": 30
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "templateLinesToNames": {
   "tail": [],
@@ -3561,20 +4094,26 @@
  },
  "termLabel": {
   "tail": [
+   null,
+   null,
    {
     "k1": "months",
     "k2": " חודשים"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "termOf": {
   "tail": [
+   null,
+   null,
    {
     "k1": "string"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "thanksPrompt": {
   "tail": [
@@ -3594,6 +4133,7 @@
  },
  "tierOf": {
   "tail": [
+   null,
    {
     "k1": "titan",
     "k2": "טיטאן",
@@ -3610,7 +4150,8 @@
     "k13": 800
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "timeToMin": {
   "tail": [
@@ -3627,6 +4168,7 @@
  },
  "toTenantId": {
   "tail": [
+   null,
    {
     "k1": "default",
     "k2": "org",
@@ -3635,7 +4177,8 @@
     "k5": 40
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "totalLabel": {
   "tail": [],
@@ -3644,6 +4187,9 @@
  },
  "tourSteps": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "מאתר המשפחות",
     "k2": "מאתר ה",
@@ -3660,7 +4206,8 @@
     "k13": "חוג"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "undoLast": {
   "tail": [
@@ -3673,12 +4220,14 @@
  },
  "unitLabel": {
   "tail": [
+   null,
    {
     "k1": "entity.ayinUnit",
     "k2": "כמות"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "validIsraeliId": {
   "tail": [
@@ -3690,13 +4239,16 @@
  },
  "validateHebMonthNames": {
   "tail": [
+   null,
+   null,
    {
     "k1": 3761,
     "k2": 440,
     "k3": 12
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  },
  "visibleEventsForDesignations": {
   "tail": [],
@@ -3720,20 +4272,30 @@
  },
  "waBirthdayText": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "wa.birthday"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "waDeliveryText": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "wa.delivery",
     "k2": "משפחת "
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 4
  },
  "waDigits": {
   "tail": [
@@ -3751,19 +4313,27 @@
  },
  "waPaymentText": {
   "tail": [
+   null,
+   null,
+   null,
+   null,
+   null,
    {
     "k1": "wa.payment"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 5
  },
  "waitlistFor": {
   "tail": [
+   null,
    {
     "k1": "wait"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "weeklyRoomSessions": {
   "tail": [],
@@ -3777,24 +4347,32 @@
  },
  "wheelIndexUnderPointer": {
   "tail": [
+   null,
    {
     "k1": 360
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 1
  },
  "withNedarimHok": {
   "tail": [
+   null,
+   null,
+   null,
    {
     "k1": "card",
     "k2": "הו״ק נדרים · ",
     "k3": 10
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 3
  },
  "wizardStepError": {
   "tail": [
+   null,
+   null,
    {
     "k1": "בחרו את תחום העסק כדי להמשיך",
     "k2": "בחרו את גודל הארגון",
@@ -3803,6 +4381,7 @@
     "k5": "טלפון חובה — נחזור אליכם לאישור"
    }
   ],
-  "simple": true
+  "simple": true,
+  "pad": 2
  }
 }

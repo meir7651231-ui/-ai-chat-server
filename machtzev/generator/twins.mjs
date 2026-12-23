@@ -79,6 +79,48 @@ const buildCtx = (tt) => {
 };
 const evalIn = (expr, ctx) => Function('ctx', 'with(ctx){ return (' + expr + '); }')(ctx);
 
+// תחום-הקלט שבדיקת-האטום עצמה מזינה לפרמטר-הראשון ('str' | 'num' | 'obj' | null) — לפאזרים:
+// מזינים רק בתחום שהבדיקה מבססת (מחרוזת לפונקציה-של-אובייקט = רעש, לא אי-התאמה).
+export function testArgDomain(base, fnName) {
+  let tt;
+  try { tt = fs.readFileSync(path.join(ROOT, 'new/atoms', base + '.test.mjs'), 'utf8'); } catch { return null; }
+  const clean = tt.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/[^\n]*/g, '$1');
+  const re = new RegExp(`(?<![\\w.$])${fnName}\\(`, 'g');
+  const seen = new Set();
+  let ctx = null, m;
+  while ((m = re.exec(clean))) {
+    const end = balanced(clean, m.index + m[0].length);
+    if (end < 0) continue;
+    const a0 = splitTop(clean.slice(m.index + m[0].length, end))[0];
+    if (!a0) continue;
+    if (ctx === null) ctx = buildCtx(clean);
+    // קריאה בתוך לולאת-טבלה (`for (const [x, w] of C)`) — מציבים כל שורה ומעריכים את הארגומנט
+    const before = clean.slice(0, m.index);
+    const loops = [...before.matchAll(/for\s*\(\s*const\s*\[([^\]]*)\]\s*of\s+([A-Za-z_$][\w$]*)\s*\)/g)];
+    const lp = loops[loops.length - 1];
+    const envs = [];
+    if (lp && Array.isArray(ctx[lp[2]])) {
+      const names = lp[1].split(',').map(x => x.trim());
+      for (const row of ctx[lp[2]]) {
+        if (!Array.isArray(row)) continue;
+        const e = Object.create(ctx);
+        names.forEach((nm, i) => { if (/^[A-Za-z_$][\w$]*$/.test(nm)) e[nm] = row[i]; });
+        envs.push(e);
+      }
+    } else envs.push(ctx);
+    for (const e of envs) {
+      let v;
+      try { v = a0.startsWith('...') ? evalIn(a0.slice(3), e)?.[0] : evalIn(a0, e); } catch { continue; }
+      if (v === null || v === undefined) continue;
+      seen.add(typeof v === 'string' ? 'str' : typeof v === 'number' ? 'num' : typeof v === 'object' ? 'obj' : typeof v);
+    }
+  }
+  if (seen.size === 1) return [...seen][0];
+  if (seen.has('str')) return 'str';     // מעורב (מחרוזת ואובייקט, כמו resolve-localized) — לפחות תחום-המחרוזת בר-בדיקה
+  if (seen.has('num')) return 'num';
+  return seen.size ? 'mixed' : null;
+}
+
 // 🎬 קציר-שידור-חוזר: מריץ את בדיקת-האטום עם עטיפת-הקלטה על fnName ומחזיר ארגומנטי-הקריאה-הראשונה
 //    (חיים — כולל callbacks). מנטרל process.exit ובולע כשלי-אימות (הלכידה קורית לפני-אימות).
 async function replayCapture(base, fnName, testSrc) {
@@ -125,13 +167,13 @@ export async function buildTwinRegistry(fns, { persist = true } = {}) {
       const fn0 = m[f.name];
       let tt = '';
       try { tt = fs.readFileSync(path.join(ROOT, 'new/atoms', base + '.test.mjs'), 'utf8'); } catch { }
-      let extra = null;                                             // שקעי-עטיפה (מטוהרים) — קדימות ראשונה
+      let extra = null, padN = 0;                                             // שקעי-עטיפה (מטוהרים) — קדימות ראשונה
       if (fn0.length > 1 && tt) {
-        const wm = tt.match(new RegExp(`__pure_${f.name}\\(\\.\\.\\.a,\\s*\\.\\.\\.Array\\(Math\\.max\\([^)]*\\)\\)\\.fill\\(undefined\\),\\s*([^)]+)\\)`));
+        const wm = tt.match(new RegExp(`__pure_${f.name}\\(\\.\\.\\.a,\\s*\\.\\.\\.Array\\(Math\\.max\\(([^)]*)\\)\\)\\.fill\\(undefined\\),\\s*([^)]+)\\)`));
         if (wm) {
           const vals = [];
           let ok = true;
-          for (const nm of wm[1].split(',').map(x => x.trim())) {
+          for (const nm of wm[2].split(',').map(x => x.trim())) {
             const cm = tt.match(new RegExp(`const ${nm} = `));
             if (!cm) { ok = false; break; }
             const st2 = cm.index + cm[0].length;
@@ -146,7 +188,11 @@ export async function buildTwinRegistry(fns, { persist = true } = {}) {
             }
             try { vals.push(eval('(' + tt.slice(st2, j2) + ')')); } catch { ok = false; break; }
           }
-          if (ok) extra = vals;
+          // העטיפה מרפדת undefined עד הארִיות-המקורית N (Math.max(0, N - a.length)) ורק אז השקעים —
+          // תאום חד-קלט = הקריאה-המקורית (v, undefined×(N-1), ...שקעים). בלי הריפוד השקע נכנס לפרמטר-2 (L41).
+          const nOrig = Number((wm[1].match(/(\d+)\s*-\s*a\.length/) || [])[1]);
+          if (ok && Number.isInteger(nOrig)) { padN = Math.max(0, nOrig - 1); extra = [...Array(padN).fill(undefined), ...vals]; }
+          else if (ok) extra = vals;
         }
       }
       // 🌾 קציר-פיקסצ'רים: אין עטיפה והמנוע רב-פרמטרי ⇒ קריאת-העבודה הראשונה בבדיקה
@@ -171,7 +217,8 @@ export async function buildTwinRegistry(fns, { persist = true } = {}) {
           break;
         }
       } else if (extra !== null && extra.length && jsonable(extra)) {
-        twinMeta.set(f.name, { tail: extra, simple: extra.every(simpleVal) });
+        const metaTail = extra.map(x => x === undefined ? null : x);   // ריפוד-undefined ⇒ null בליטרל-Dart
+        twinMeta.set(f.name, { tail: metaTail, simple: metaTail.every(simpleVal), ...(padN ? { pad: padN } : {}) });
       }
       // 🎬 קציר-שידור-חוזר: זנב לא-JSON-י (callbacks/DI) ⇒ מריצים את בדיקת-האטום עם עטיפת-הקלטה
       //    ולוכדים את הארגומנטים החיים (כולל פונקציות) — מנוע רהיץ אף שאינו-simple (לא-פליט-Dart).
